@@ -195,6 +195,7 @@ button.act:active{transform:translateY(calc(var(--th)*2))}
 .me .hd .sc{color:var(--muted);font-variant-numeric:tabular-nums;font-weight:400}
 .hand{display:flex;gap:6px;justify-content:safe center;--aw:52px;width:100%;overflow-x:auto;padding:3px}
 .hand:empty::after{content:"Nu ai nicio putere încă.";color:var(--muted);font-size:13px}
+.hand.other:empty::after{content:"Nicio putere încă."}
 .actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .log{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
 .log div:last-child{color:var(--ink)}
@@ -285,7 +286,8 @@ td.dbl{color:#ff8a80;font-weight:800}
 .podium{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin:6px 0 10px}
 .podium .pd{display:flex;flex-direction:column;align-items:center;width:31%;max-width:130px}
 .podium .pi{font-size:26px;line-height:1.1}
-.podium .pn{font-weight:800;font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.podium .av{margin-bottom:3px}
+.podium .pnm{font-weight:800;font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .podium .pt{font-size:12px;color:var(--muted);margin-bottom:3px}
 .podium .pb{width:100%;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;font-family:var(--display);font-weight:900;font-size:22px;border-radius:10px 10px 4px 4px;background:linear-gradient(#3b5d4f,#24392f);color:#e9f5ef;box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
 .podium .p1 .pb{height:74px;background:linear-gradient(#ffd866,#c99a1d);color:#3a2a00}
@@ -309,6 +311,31 @@ td.dbl{color:#ff8a80;font-weight:800}
 .btn.bad{background:#8a2b25;border-color:#c0483e;color:#fff}
 .btn.ghost{background:transparent;border-color:transparent;opacity:.6}
 .plist li .btn.sm{margin-left:auto;padding:3px 8px;min-height:28px;font-size:12px}
+.vote{display:flex;flex-direction:column;gap:5px;background:rgba(255,120,60,.16);border:1px solid rgba(255,140,80,.55);border-radius:12px;padding:8px 10px}
+.vote b{font-size:14px}.vote small{font-size:12px;opacity:.85}
+.av{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--avc);font-size:15px;line-height:1;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25),0 1px 3px rgba(0,0,0,.35);flex:none;vertical-align:middle}
+.av.sm{width:19px;height:19px;font-size:11px;margin-right:4px}
+.av.big{width:46px;height:46px;font-size:27px}
+.pn{display:inline-flex;align-items:center;gap:7px}
+.avrow{align-items:flex-end}.avbtn{padding:4px;min-width:0;border-radius:50%}
+.avprev{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
+.avgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.avpick{font-size:24px;padding:6px 0;border-radius:10px;background:rgba(255,255,255,.06);border:2px solid transparent}
+.avpick.on{border-color:var(--star);background:rgba(255,207,74,.15)}
+.avcols{display:flex;gap:8px;justify-content:center;margin:12px 0 4px;flex-wrap:wrap}
+.avcol{width:32px;height:32px;border-radius:50%;border:3px solid transparent;min-width:0;padding:0}
+.avcol.on{border-color:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.4)}
+.awards{display:flex;flex-direction:column;gap:5px;margin:8px 0}
+.aw{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.06);border-radius:10px;padding:6px 10px}
+.aw .ae{font-size:22px}.aw b{display:block;font-size:13.5px}.aw small{font-size:12px;opacity:.8}
+.series{margin:8px 0;background:rgba(255,207,74,.08);border-radius:12px;padding:8px 10px}.series h3{margin:0 0 6px;font-size:14px}
+.srow{display:flex;flex-wrap:wrap;gap:6px}.sc1{display:flex;align-items:center;gap:5px;background:rgba(0,0,0,.2);border-radius:14px;padding:3px 9px 3px 4px;font-size:13px}
+.sc1.lead{background:rgba(255,207,74,.25)}.sc1 b{margin-left:3px}
+.achs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 4px}
+.ach{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.04);border-radius:10px;padding:6px 8px;opacity:.55}
+.ach.on{opacity:1;background:rgba(255,207,74,.14)}.ach .ai{font-size:22px}.ach b{display:block;font-size:12.5px}.ach small{font-size:11px;opacity:.8;line-height:1.25;display:block}
+.replayfab{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;width:46px;height:46px;border-radius:50%;font-size:22px;background:rgba(20,40,32,.85);border:1px solid rgba(255,255,255,.2);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.4);padding:0}
+.spec{background:rgba(120,170,255,.12);border:1px solid rgba(140,180,255,.35);border-radius:12px;padding:6px 10px;display:flex;flex-direction:column;gap:2px}.spec b{font-size:13.5px}.spec small{font-size:12px;opacity:.85}
 .fx-react{display:flex;flex-direction:column;align-items:center;gap:2px;z-index:38}
 .fx-react .re{font-size:44px;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
 .fx-react.txt .re{font-size:18px;font-weight:800;font-family:var(--display);background:#fff8e6;color:#2b1d07;padding:6px 12px;border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.45);white-space:nowrap}
@@ -430,6 +457,7 @@ td.dbl{color:#ff8a80;font-weight:800}
       ls.sort((x, y) => gain(y) - gain(x)); const L = ls[0];
       if (L.allStar) { p.bonus = (p.bonus || 0) + gain(L); p.starLines = (p.starLines || 0) + 1; if (!quiet && S.ev) { const pi = S.players.indexOf(p); if (pi >= 0) ev(S, { k: 'stars', v: pi, by: pi, pts: gain(L), n3: L.cells.length }); } }
       removeLine(S, p, L);
+      if (!quiet) { if (!p.rx) p.rx = { atk: 0, hit: 0, blk: 0, lines: 0, steal: 0, stars: 0 }; p.rx.lines++; }
       if (!quiet) log(S, p.name + ' a eliminat ' + (L.kind === 'c' ? 'o coloană' : 'un rând') + (L.allStar ? ' de stele: bonus −' + gain(L) + '.' : '.'));
     }
   }
@@ -437,11 +465,12 @@ td.dbl{color:#ff8a80;font-weight:800}
 
   function newGame(infos, opts) {
     const S = { ev: [], evN: 0,
-      opts: { all9: !!opts.all9, target: opts.target || 100, joker: opts.joker !== false, turnSec: +opts.turnSec || 0, bot: ['easy', 'normal', 'hard'].indexOf(opts.bot) >= 0 ? opts.bot : 'normal' }, players: infos.map(x => (x.bot ? { id: x.id, name: x.name, total: 0, bot: true } : { id: x.id, name: x.name, total: 0 })), round: 0, turnSeq: 0, log: [], over: false };
+      opts: { all9: !!opts.all9, target: opts.target || 100, joker: opts.joker !== false, turnSec: +opts.turnSec || 0, bot: ['easy', 'normal', 'hard'].indexOf(opts.bot) >= 0 ? opts.bot : 'normal', local: !!opts.local }, players: infos.map(x => { const o = x.bot ? { id: x.id, name: x.name, total: 0, bot: true } : { id: x.id, name: x.name, total: 0 }; if (Array.isArray(x.av) && x.av.length === 2) o.av = [x.av[0] | 0, x.av[1] | 0]; return o; }), round: 0, turnSeq: 0, log: [], over: false };
     setupRound(S, null);
     return S;
   }
   function setupRound(S, starter) {
+    S.players.forEach(p => { p.rx = { atk: 0, hit: 0, blk: 0, lines: 0, steal: 0, stars: 0 }; });
     S.round++; S.deck = buildDeck();
     const types = S.opts.all9 ? ALL : ALL.filter(t => HARD.indexOf(t) < 0);
     S.adeck = []; types.forEach(t => { for (let i = 0; i < 3; i++) S.adeck.push(t); });
@@ -512,12 +541,18 @@ td.dbl{color:#ff8a80;font-weight:800}
     if (S.players.some(p => live(p) && p.total >= S.opts.target)) {
       S.over = true; S.phase = 'over';
       let w = S.players.findIndex(live); S.players.forEach((p, i) => { if (live(p) && p.total < S.players[w].total) w = i; });
-      S.winner = w; log(S, S.players[w].name + ' a câștigat jocul!');
+      S.winner = w; addWin(S, w); log(S, S.players[w].name + ' a câștigat jocul!');
     }
   }
 
   // Evenimente de atac, ca fiecare jucător să afle când e lovit, chiar dacă nu e rândul lui.
-  function ev(S, o) { o.n = (S.evN = (S.evN || 0) + 1); S.ev.push(o); if (S.ev.length > 12) S.ev.shift(); }
+  function addWin(S, w) { const p = S.players[w]; if (!p) return; S.series = S.series || {}; S.series[p.id] = (S.series[p.id] || 0) + 1; S.games = (S.games || 0) + 1; }
+  function ev(S, o) { o.n = (S.evN = (S.evN || 0) + 1); S.ev.push(o); if (S.ev.length > 12) S.ev.shift();
+    // mică statistică pe rundă, pentru premiile de la final
+    const P = S.players, A = P[o.by], V = P[o.v], rx = p => p && (p.rx || (p.rx = { atk: 0, hit: 0, blk: 0, lines: 0, steal: 0, stars: 0 }));
+    if (o.k === 'swap' || o.k === 'meteor' || o.k === 'meteor_pow' || o.k === 'thief') { if (A && o.by !== o.v) rx(A).atk++; if (V && o.by !== o.v) { rx(V).hit++; V.hg = (V.hg || 0) + 1; } if (o.k === 'thief' && A) rx(A).steal++; }
+    if (o.k === 'blocked' && V) rx(V).blk++;
+    if (o.k === 'stars' && V) rx(V).stars++; }
   function useDefense(S, pi) {
     // Întâi Scutul adevărat; dacă nu are, Jokerul se joacă automat ca Scut.
     const p = S.players[pi]; let k = p.acts.findIndex(a => a.t === 'defense'), joker = false;
@@ -631,16 +666,42 @@ td.dbl{color:#ff8a80;font-weight:800}
       log(S, p.name + ' nu a mutat la timp, așa că jocul a mutat în locul lui' + (p.afk >= 3 ? ' (a ' + p.afk + '-a oară la rând).' : '.'));
       return null;
     }
+    // Online, un jucător se scoate doar prin vot: majoritatea celorlalţi jucători trebuie să fie de acord.
+    if (m.a === 'voteStart' || m.a === 'vote') {
+      if (S.opts.local) return 'Pe un singur telefon nu e nevoie de vot.';
+      if (S.phase === 'over') return 'Jocul s-a terminat.';
+      const now = +m.t || 0, me = P[actor]; if (!me || me.out) return 'Nu mai ești în joc.';
+      const V = S.vote && now < S.vote.end ? S.vote : null;
+      if (m.a === 'voteStart') {
+        if (V) return 'Deja se votează pentru ' + P[V.p].name + '.';
+        const o = P[m.p]; if (!o || o.out) return 'Jucătorul nu mai e în joc.'; if (m.p === actor) return 'Nu te poți scoate singur prin vot.';
+        if (P.filter(live).length < 3) return 'Votul se poate face doar când sunt cel puțin 3 jucători.';
+        S.voteN = (S.voteN || 0) + 1; S.vote = { id: S.voteN, p: m.p, by: actor, end: now + 60000, yes: [actor], no: [] };
+        log(S, me.name + ' propune să-l scoatem pe ' + o.name + ' din joc. Votați!');
+      } else {
+        if (!V || V.id !== m.id) return 'Votul s-a încheiat.';
+        if (actor === V.p) return 'Nu poți vota pentru tine.';
+        if (V.yes.indexOf(actor) >= 0 || V.no.indexOf(actor) >= 0) return 'Ai votat deja.';
+        (m.y ? V.yes : V.no).push(actor);
+      }
+      const v = S.vote, voters = P.map((x, i) => i).filter(i => i !== v.p && live(P[i])), need = Math.floor(voters.length / 2) + 1;
+      v.yes = v.yes.filter(i => voters.indexOf(i) >= 0); v.no = v.no.filter(i => voters.indexOf(i) >= 0); v.need = need;
+      if (v.yes.length >= need) { S.vote = null; log(S, 'Votul a trecut (' + v.yes.length + ' din ' + voters.length + ').'); return apply(S, { a: 'kick', p: v.p, by: 'vot', _v: 1 }, -1); }
+      if (voters.length - v.no.length < need) { log(S, 'Votul a picat: ' + P[v.p].name + ' rămâne în joc.'); S.vote = null; ev(S, { k: 'voteFail', v: v.p }); }
+      return null;
+    }
     if (m.a === 'kick') {
+      if (!S.opts.local && !m._v) return 'Online, jucătorii se scot doar prin vot.';
       const o = P[m.p]; if (!o || o.out) return 'Jucătorul nu mai e în joc.';
+      if (S.vote && S.vote.p === m.p) S.vote = null;
       const playing = S.phase !== 'roundEnd' && S.phase !== 'over', wasCur = playing && m.p === S.cur;
       if (wasCur) { if (S.held != null) { S.disc.push(S.held); S.held = null; } if (S.d3) { S.d3.forEach(c => S.disc.push(c)); S.d3 = null; } S.peek = null; }
       o.grid.forEach(c => { if (c) S.disc.unshift(c.v); }); o.grid = o.grid.map(() => null);
       o.acts.forEach(a => S.adisc.unshift(a.t)); o.acts = []; o.stars = 0; o.out = true;
       S.finalLeft = (S.finalLeft || []).filter(i => i !== m.p);
-      log(S, o.name + ' a fost scos din joc' + (m.by ? ' de ' + m.by : '') + '.');
+      log(S, o.name + ' a fost scos din joc' + (m.by === 'vot' ? ' prin vot' : m.by ? ' de ' + m.by : '') + '.');
       ev(S, { k: 'kick', v: m.p, by: m.p });
-      if (P.filter(live).length < 2) { S.over = true; S.phase = 'over'; S.winner = P.findIndex(live); log(S, P[S.winner].name + ' a câștigat jocul!'); return null; }
+      if (P.filter(live).length < 2) { S.over = true; S.phase = 'over'; S.winner = P.findIndex(live); addWin(S, S.winner); log(S, P[S.winner].name + ' a câștigat jocul!'); return null; }
       if (wasCur) { S.extra = 0; endTurn(S); }
       else if (playing && S.ender != null && !S.finalLeft.length && S.players[S.cur].out) scoreRound(S);
       return null;
@@ -652,7 +713,7 @@ td.dbl{color:#ff8a80;font-weight:800}
     }
     if (m.a === 'newGame') {
       if (S.phase !== 'over') return 'Jocul nu s-a încheiat.';
-      P.forEach(p => { p.total = 0; }); S.round = 0; S.over = false; S.winner = null; S.log = [];
+      P.forEach(p => { p.total = 0; p.hg = 0; }); S.round = 0; S.over = false; S.winner = null; S.log = [];
       setupRound(S, null); return null;
     }
     if (S.phase === 'roundEnd' || S.phase === 'over') return 'Runda s-a încheiat.';
@@ -958,7 +1019,7 @@ const $app = document.getElementById('app');
 const net = {db:null,user:null,uid:null,canWrite:null,done:false};
 const G = {mode:'home',code:null,room:null,lobby:[],S:null,v:0,local:false,busy:false,stale:false};
 const STANDALONE=true;
-const BUILD=41;
+const BUILD=43;
 const BROKERS=window.__brokers||[{url:'wss://public.cloud.shiftr.io',user:'public',pass:'public'},'wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt','wss://broker.emqx.io:8084/mqtt'];
 const mq={links:[],base:'',P:{},Smsgs:[],create:false,timer:null,myAt:0,t0:0,firstOk:false};
 let ui = {disc:false,t:null,sheet:null,d3:null};
@@ -1231,7 +1292,7 @@ function checkAttacks(S,mi,hadPrev){
     const fresh=S.ev.filter(e=>e.n>lastEv);
     // la Schimb forţat între doi adversari există două evenimente; animaţia o rulăm o singură dată
     const seen={}; playAttackFx(S,fresh.filter(e=>{ if(e.k!=='swap') return true; const k=e.p1+':'+e.i1+':'+e.p2+':'+e.i2; if(seen[k]) return false; seen[k]=1; return true; }));
-    if(mi>=0&&!PASS()){ const hits=fresh.filter(e=>e.k!=='stars'&&e.k!=='kick'&&e.v===mi).map(e=>({k:e.k,msg:attackText(S,e),lost:e.lost,got:e.got,sw:e.k==='swap'||e.k==='meteor',to:(S.players[e.by]||{}).id})); const stars=fresh.filter(e=>e.k==='stars'&&e.v!==mi).map(e=>({k:e.k,msg:attackText(S,e),to:(S.players[e.v]||{}).id})); if(hits.length) setTimeout(()=>showAlert(hits),700); else if(stars.length) setTimeout(()=>showAlert(stars),500); }
+    if(mi>=0&&!PASS()&&!G.replaying){ const hits=fresh.filter(e=>e.k!=='stars'&&e.k!=='kick'&&e.k!=='voteFail'&&e.v===mi).map(e=>({k:e.k,msg:attackText(S,e),lost:e.lost,got:e.got,sw:e.k==='swap'||e.k==='meteor',to:(S.players[e.by]||{}).id})); const stars=fresh.filter(e=>e.k==='stars'&&e.v!==mi).map(e=>({k:e.k,msg:attackText(S,e),to:(S.players[e.v]||{}).id})); if(hits.length) setTimeout(()=>showAlert(hits),700); else if(stars.length) setTimeout(()=>showAlert(stars),500); }
   }
   lastEv=Math.max(lastEv,mx);
 }
@@ -1265,6 +1326,23 @@ function stopSubs(){ unsub.forEach(f=>{try{f();}catch(e){}}); unsub=[]; clearTim
 function leave(){ setTimeout(wakeSync,0); clearTimeout(G.botT); G.botT=null; G.bots=false; G.tut=null; animPrev=null; lastRound=0; lastEv=0; clearTimeout(alertT); document.querySelectorAll('.alert').forEach(x=>x.remove()); home.invited=false; if(STANDALONE&&isHost()) store('cometa-host',null); stopSubs(); G.mode='home'; G.S=null; G.room=null; G.code=null; G.local=false; G.v=0; G.busy=false; ui={disc:false,t:null,sheet:null,d3:null}; try{history.replaceState(null,'',location.pathname+location.search);}catch(e){} render(); }
 function newCode(){ const L='BCDFGHJKLMNPRSTVXZ'; let s=''; for(let i=0;i<4;i++) s+=L[Math.floor(Math.random()*L.length)]; return s; }
 function createRoom(){ if(!needName()){ G.mode='home'; render(); return; } enterRoom(newCode(),true); }
+/* Avatare: un simbol şi o culoare, alese de fiecare jucător. */
+const AV_E=['🦊','🐼','🐸','🐙','🦉','🐢','🐝','🐧','🦁','🐯','🐨','🐵','🦖','🐳','🦋','🌵','🍄','🚀','⚓','🎩','👾','🌟','🍕','🎸'];
+const AV_C=['#e8553e','#f0a030','#e3c43a','#4cb86a','#2fa8a0','#3e8fe0','#7d62e0','#d4579c'];
+const BOT_AV=[[20,5],[12,2],[13,6]];
+function avOk(a){ return Array.isArray(a)&&a.length===2&&a[0]>=0&&a[0]<AV_E.length&&a[1]>=0&&a[1]<AV_C.length; }
+function myAv(){ let a=store('cometa-av'); if(!avOk(a)){ a=[Math.floor(Math.random()*AV_E.length),Math.floor(Math.random()*AV_C.length)]; store('cometa-av',a); } return a; }
+function avOf(p,i){ if(p&&avOk(p.av)) return p.av; if(p&&p.bot){ const k=(i||0)%BOT_AV.length; return BOT_AV[k]; } const n=(i||0); return [(n*7+3)%AV_E.length,n%AV_C.length]; }
+function avEl(a,cls){ a=avOk(a)?a:[21,0]; return h('span',{class:'av'+(cls?' '+cls:''),style:'--avc:'+AV_C[a[1]],text:AV_E[a[0]]}); }
+function avSheet(){
+  const a=myAv(), body=[h('h3',{text:'Alege-ți avatarul'}), h('div',{class:'avprev'}, avEl(a,'big'), h('b',{text:myName()}))];
+  body.push(h('div',{class:'avgrid'}, AV_E.map((e,i)=>h('button',{type:'button',class:'avpick'+(i===a[0]?' on':''),onclick:()=>{ store('cometa-av',[i,a[1]]); avChanged(); }},e))));
+  body.push(h('div',{class:'avcols'}, AV_C.map((c,i)=>h('button',{type:'button','aria-label':'Culoare '+(i+1),class:'avcol'+(i===a[1]?' on':''),style:'background:'+c,onclick:()=>{ store('cometa-av',[a[0],i]); avChanged(); }}))));
+  body.push(h('p',{class:'note',text:'Ceilalți îl văd lângă numele tău: în cameră, pe grilă, în chat și la podium.'}));
+  return body;
+}
+function avChanged(){ if(STANDALONE&&G.room&&mq.links.length&&!G.S) mqAnnounce(); else if(!STANDALONE&&roomRef&&!G.S) roomRef.collection('players').doc(net.uid).set({name:myName(),at:Date.now(),av:myAv()}).catch(()=>{}); render(); }
+
 function needName(){ if((home.name||'').trim()) return true; toast('Scrie-ți numele mai întâi.'); const e=document.getElementById('h-name'); if(e) e.focus(); return false; }
 function myName(){ return (home.name||'').trim().slice(0,14) || 'Jucător'; }
 function writeErr(e){ if (e&&e.code==='invalid_argument') toast('Nu ai drept de scriere aici. Roagă gazda să te invite ca Editor.'); else toast('Nu am putut salva. Mai încearcă o dată.'); }
@@ -1309,6 +1387,7 @@ function intentRecv(o){
 function intentNow(S){ const o=intent.cur; if(!o||!S) return null; const cp=S.players[S.cur]; if(!cp||cp.id!==o.id||o.k!==turnKey(S)||Date.now()-o.t>90000) return null; return o; }
 function adoptState(S2,v,str){
   const k0=turnKey(G.S);
+  if(G.S&&!G.replaying) G.replayFrom=G.sStr||JSON.stringify(G.S);
   G.S=S2; G.v=v; G.sStr=str;
   if(turnKey(S2)!==k0){ ui.t=null; ui.disc=false; ui.d3=null; ui.pend=null; if(ui.sheet&&MOVE_SHEETS.indexOf(ui.sheet.kind)>=0) ui.sheet=null; }
 }
@@ -1360,14 +1439,14 @@ function mqAnnounce(only){
   if(!G.room) return; const links=only?[only]:mq.links;
   links.forEach(L=>{
     if(isHost()) L.send(mq.base+'/room',{host:G.room.host,opts:G.room.opts,rid:G.room.rid},true);
-    L.send(mq.base+'/p/'+net.uid,{name:myName(),at:mq.myAt,rid:G.room.rid,fid:frId()},true);
+    L.send(mq.base+'/p/'+net.uid,{name:myName(),at:mq.myAt,rid:G.room.rid,fid:frId(),av:myAv()},true);
     if(G.S) L.send(mq.base+'/s',{rid:G.room.rid,v:G.v,s:JSON.stringify(G.S)},true);
     if(chat.mine.length) L.send(mq.base+'/c/'+net.uid,{name:myName(),rid:G.room.rid,m:chat.mine},true);
   });
 }
 function mqRefresh(force){
   if(!G.room) return;
-  const lob=Object.keys(mq.P).filter(id=>mq.P[id].rid===G.room.rid).map(id=>({id:id,name:mq.P[id].name,at:mq.P[id].at,fid:mq.P[id].fid||''})).sort((x,y)=>x.at-y.at).slice(0,8);
+  const lob=Object.keys(mq.P).filter(id=>mq.P[id].rid===G.room.rid).map(id=>({id:id,name:mq.P[id].name,at:mq.P[id].at,fid:mq.P[id].fid||'',av:mq.P[id].av||null})).sort((x,y)=>x.at-y.at).slice(0,8);
   const ls=JSON.stringify(lob); let ch=!!force;
   if(ls!==G.lobbySig){ G.lobbySig=ls; G.lobby=lob; ch=true; }
   mq.Smsgs.forEach(m=>{ if(m.rid===G.room.rid&&applySync(m)) ch=true; });
@@ -1381,8 +1460,8 @@ function mqRecv(topic,obj){
     if(!G.room||obj.rid>G.room.rid){ clearTimeout(loadT); G.room={host:obj.host,status:'lobby',opts:obj.opts||{},rid:obj.rid}; G.S=null; G.v=0; G.sStr=null; G.lobbySig=null; mqRefresh(true); chatRebuild(); mqAnnounce(); }
   } else if(sub.slice(0,2)==='p/'){
     const id=sub.slice(2); if(!/^[a-z0-9]{6,12}$/.test(id)) return;
-    const np={name:String(obj.name||'Jucător').slice(0,14),at:+obj.at||0,rid:obj.rid,fid:FR_RE.test(obj.fid||'')?obj.fid:''}, op=mq.P[id];
-    if(op&&op.name===np.name&&op.at===np.at&&op.rid===np.rid&&op.fid===np.fid) return;
+    const np={name:String(obj.name||'Jucător').slice(0,14),at:+obj.at||0,rid:obj.rid,fid:FR_RE.test(obj.fid||'')?obj.fid:'',av:avOk(obj.av)?obj.av:null}, op=mq.P[id];
+    if(op&&op.name===np.name&&op.at===np.at&&op.rid===np.rid&&op.fid===np.fid&&String(op.av)===String(np.av)) return;
     mq.P[id]=np; mqRefresh();
   } else if(sub==='s'){
     if(typeof obj.s!=='string'||typeof obj.v!=='number') return;
@@ -1496,8 +1575,8 @@ function enterRoomMQ(code, create, saved){
   if (create){
     if (saved){ G.room=saved.room; G.v=saved.v||0; try{ G.S=saved.s?JSON.parse(saved.s):null; }catch(e){ G.S=null; } (saved.lobby||[]).forEach(p=>{ mq.P[p.id]={name:p.name,at:p.at,rid:G.room.rid}; if(p.id===net.uid) mq.myAt=p.at; }); }
     else G.room={host:net.uid,status:'lobby',opts:{all9:home.all9,joker:home.joker,turnSec:home.turnSec,target:home.target},rid:Date.now()};
-    mq.P[net.uid]={name:myName(),at:mq.myAt,rid:G.room.rid};
-    G.lobby=Object.keys(mq.P).map(id=>({id:id,name:mq.P[id].name,at:mq.P[id].at})).sort((x,y)=>x.at-y.at);
+    mq.P[net.uid]={name:myName(),at:mq.myAt,rid:G.room.rid,av:myAv()};
+    G.lobby=Object.keys(mq.P).map(id=>({id:id,name:mq.P[id].name,at:mq.P[id].at,av:mq.P[id].av||null})).sort((x,y)=>x.at-y.at);
   } else {
     loadT=setTimeout(()=>{ if(!G.room){ home.msg='Nu am putut ajunge la serverul de joc. Verifică internetul și mai încearcă.'; leave(); } },15000);
   }
@@ -1514,7 +1593,7 @@ async function enterRoom(code, create){
   try{
     if (create) await ref.set({host:net.uid,status:'lobby',opts:{all9:home.all9,joker:home.joker,turnSec:home.turnSec,target:home.target},v:0,s:''});
     else { const snap=await ref.get(); if(!snap.exists){ home.msg='Nu există camera '+code+'. Verifică codul.'; render(); return; } }
-    await ref.collection('players').doc(net.uid).set({name:myName(),at:Date.now()});
+    await ref.collection('players').doc(net.uid).set({name:myName(),at:Date.now(),av:myAv()});
   }catch(e){ home.msg = e&&e.code==='invalid_argument' ? 'Nu ai drept de scriere pe această pagină. Gazda trebuie să te invite ca Editor.' : 'Nu am putut ajunge la server. Mai încearcă o dată.'; render(); return; }
   stopSubs(); roomRef=ref; G.code=code; G.local=false; G.mode='room'; G.room=null; G.S=null; G.v=0; G.stale=false; home.msg='';
   try{ location.hash=code; }catch(e){}
@@ -1535,7 +1614,7 @@ async function enterRoom(code, create){
     chat.list=q.docs.map(x=>{ const d=x.data()||{}; return {id:String(d.by||''),name:String(d.name||'Jucător').slice(0,14),t:+d.t||0,x:String(d.x||'').slice(0,200)}; }).reverse(); chatRebuild();
   }, ()=>{}));
   unsub.push(ref.collection('players').onSnapshot(q=>{
-    G.lobby=q.docs.map(x=>{const d=x.data()||{};return {id:x.id,name:String(d.name||'Jucător').slice(0,14),at:+d.at||0};}).sort((a,b)=>a.at-b.at);
+    G.lobby=q.docs.map(x=>{const d=x.data()||{};return {id:x.id,name:String(d.name||'Jucător').slice(0,14),at:+d.at||0,av:avOk(d.av)?d.av:null};}).sort((a,b)=>a.at-b.at);
     if (G.mode==='room' && (!G.S)) render();
   }, ()=>{}));
   render();
@@ -1553,14 +1632,14 @@ async function pushState(S){
 }
 function startOnline(){
   if (G.lobby.length<2){ toast('E nevoie de cel puțin doi jucători.'); return; }
-  const S=E.newGame(G.lobby.slice(0,8).map(p=>({id:p.id,name:p.name})), G.room.opts);
+  const S=E.newGame(G.lobby.slice(0,8).map(p=>({id:p.id,name:p.name,av:p.av||undefined})), G.room.opts);
   pushState(S);
 }
 function botLvl(){ const v=store('cometa-lvl'); return v==='easy'||v==='hard'?v:'normal'; }
 function startBots(nb,tut){
-  const infos=[{id:'me',name:myName()}];
-  for(let i=0;i<nb;i++) infos.push({id:'bot'+i,name:tut?'Profesorul':BOTNAMES[i],bot:true});
-  const opts=tut?{all9:false,joker:false,turnSec:0,target:100,bot:'normal'}:{all9:home.all9,joker:home.joker,turnSec:0,target:home.target,bot:botLvl()};
+  const infos=[{id:'me',name:myName(),av:myAv()}];
+  for(let i=0;i<nb;i++) infos.push({id:'bot'+i,name:tut?'Profesorul':BOTNAMES[i],bot:true,av:BOT_AV[i%BOT_AV.length]});
+  const opts=tut?{all9:false,joker:false,turnSec:0,target:100,bot:'normal',local:true}:{all9:home.all9,joker:home.joker,turnSec:0,target:home.target,bot:botLvl(),local:true};
   G.local=true; G.bots=true; G.mode='room'; G.code=null; G.room={host:null,status:'playing',opts:opts};
   const S=E.newGame(infos,opts);
   if(tut){ rigTutorial(S); G.tut={seen:{},shown:null,lineFlag:false,myTurns:0}; } else G.tut=null;
@@ -1620,11 +1699,11 @@ function botTick(){
 function startLocal(){
   for(let i=0;i<home.n;i++){ if(!(home.names[i]||'').trim()){ toast('Scrie numele fiecărui jucător.'); const e=document.getElementById('l-name-'+i); if(e) e.focus(); return; } }
   const infos=[]; for(let i=0;i<home.n;i++) infos.push({id:'l'+i,name:(home.names[i]||'').trim().slice(0,14)||('Jucător '+(i+1))});
-  G.local=true; G.mode='room'; G.code=null; G.room={host:null,status:'playing',opts:{all9:home.all9,joker:home.joker,turnSec:home.turnSec,target:home.target}};
+  G.local=true; G.mode='room'; G.code=null; G.room={host:null,status:'playing',opts:{all9:home.all9,joker:home.joker,turnSec:home.turnSec,target:home.target,local:true}};
   G.S=E.newGame(infos,G.room.opts); render();
 }
 function commit(m,actor){
-  if (G.busy) return;
+  if (G.busy||G.replaying) return;
   const table = m.a==='nextRound'||m.a==='newGame'||m.a==='skip'||m.a==='kick'||m.a==='auto';
   const S2=JSON.parse(JSON.stringify(G.S));
   const err=E.apply(S2,m,table?-1:(actor!=null?actor:me()));
@@ -1632,7 +1711,7 @@ function commit(m,actor){
   if (!table&&m.a!=='auto'&&actor==null){ const mp=S2.players[me()]; if(mp) mp.afk=0; }
   if (actor!=null){ ui.disc=false; ui.d3=null; ui.pend=null; if(ui.sheet&&['d3top','facing','peekdir','react','joker'].indexOf(ui.sheet.kind)>=0) ui.sheet=null; }
   else ui={disc:false,t:null,sheet:null,d3:null};
-  if (G.local){ G.S=S2; render(); } else pushState(S2);
+  if (G.local){ G.replayFrom=JSON.stringify(G.S); G.S=S2; render(); } else pushState(S2);
 }
 
 /* ---------- acasă şi sala de aşteptare ---------- */
@@ -1661,7 +1740,7 @@ function renderHome(){
       h('h2',null,home.invited?('Ai fost invitat în camera '+home.code):'Joacă online cu prietenii'),
       !net.done ? h('div',{class:'note',text:'Mă conectez…'}) : !online ? h('div',{class:'note bad',text:'Jocul online nu e disponibil în această vizualizare. Deschide pagina din contul tău Claude sau joacă pe un singur telefon.'}) : null,
       net.canWrite===false ? h('div',{class:'note bad',text:'Ai doar drept de vizualizare pe această pagină. Ca să joci online, gazda trebuie să te invite ca Editor.'}) : null,
-      h('label',{class:'f'},'Cum te cheamă (obligatoriu)',nameIn),
+      h('div',{class:'row avrow'}, h('button',{type:'button',class:'btn avbtn','aria-label':'Alege avatarul',onclick:()=>{ui.sheet={kind:'avatar'};render();}},avEl(myAv(),'big')), h('label',{class:'f grow'},'Cum te cheamă (obligatoriu)',nameIn)),
       home.invited ? null : optsBox(),
       home.invited ? h('div',{class:'row'}, h('button',{class:'btn pri grow',disabled:!online,onclick:()=>{ if(needName()) enterRoom(home.code,false); }},'Intră în camera '+home.code)) :
       h('div',{class:'row'}, h('button',{class:'btn pri grow',disabled:!online,onclick:()=>{ if(needName()) enterRoom(newCode(),true); }},'Creează o cameră')),
@@ -1708,9 +1787,10 @@ function renderLobby(){
       G.stale ? h('div',{class:'note bad',text:'Nu pot ajunge la server încă. Verifică internetul; reîncerc singur.'}) : null),
     h('div',{class:'box'},
       h('h2',null,'Jucători ('+G.lobby.length+'/8)'),
-      h('ul',{class:'plist'}, G.lobby.map(p=>h('li',null,h('span',{text:p.name}),h('span',{class:'note',text:(G.room&&p.id===G.room.host?'gazdă':'')+(p.id===net.uid?' (tu)':'')}),
+      h('ul',{class:'plist'}, G.lobby.map((p,li)=>h('li',null,h('span',{class:'pn'},avEl(p.av||avOf(null,li)),h('span',{text:p.name})),h('span',{class:'note',text:(G.room&&p.id===G.room.host?'gazdă':'')+(p.id===net.uid?' (tu)':'')}),
         (STANDALONE&&p.fid&&p.id!==net.uid&&!frIs(p.fid)) ? h('button',{class:'btn sm',title:'Adaugă la prieteni',onclick:()=>frAdd(p.fid,p.name)},'＋ prieten') : (STANDALONE&&p.fid&&frIs(p.fid)&&p.id!==net.uid ? h('span',{class:'note',text:'👥'}) : null)))),
       STANDALONE ? h('button',{class:'btn',onclick:()=>{ ui.sheet={kind:'friends'}; render(); }},'👥 Invită prieteni'+(fr.list.length?' ('+frOnline()+' online)':'')) : null,
+      h('button',{class:'btn sm',onclick:()=>{ui.sheet={kind:'avatar'};render();}},avEl(myAv()),' Schimbă avatarul'),
       host ? h('button',{class:'btn pri',disabled:G.lobby.length<2||G.busy,onclick:startOnline},'Începe jocul') : h('div',{class:'note',text:'Aștepți ca gazda să înceapă jocul.'})),
     h('div',{class:'note',text:'💬 sus = chat și istoric · 😀 jos în dreapta = emoji și interjecții'}),
     reactBar(),
@@ -1780,7 +1860,8 @@ function chatItems(){
   if(chat.tab==='log'){ const L=(G.S?G.S.log:[]).slice().reverse(); return L.length?L.map(s=>h('div',{class:'lg',text:s})):[h('div',{class:'note',text:'Nicio mutare încă.'})]; }
   if(!chat.list.length) return [h('div',{class:'note',text:'Niciun mesaj încă. Scrie primul!'})];
   return chat.list.map(m=>{ const d=new Date(m.t), hh=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
-    return h('div',{class:'msg'+(m.id===net.uid?' me':'')}, h('div',{class:'mh'},h('b',{text:m.id===net.uid?'Tu':m.name}),h('span',{text:hh})), h('div',{class:'mt',text:m.x})); });
+    const pl=G.S?G.S.players:(G.lobby||[]), k=pl.findIndex(p=>p.id===m.id);
+    return h('div',{class:'msg'+(m.id===net.uid?' me':'')}, h('div',{class:'mh'},h('span',{class:'pn'},avEl(k>=0?avOf(pl[k],k):(m.id===net.uid?myAv():null),'sm'),h('b',{text:m.id===net.uid?'Tu':m.name})),h('span',{text:hh})), h('div',{class:'mt',text:m.x})); });
 }
 /* Când cineva scrie în chat, nu reconstruim toată pagina (ar închide tastatura): actualizăm doar lista. */
 function chatPaint(){ const l=document.getElementById('chat-list'); if(!l) return false; const nearBottom=l.scrollHeight-l.scrollTop-l.clientHeight<60; l.replaceChildren.apply(l,chatItems()); if(nearBottom||chat.tab==='chat') chatScroll(); return document.activeElement&&document.activeElement.id==='chat-in'; }
@@ -1937,9 +2018,31 @@ function instruction(S,mine){
 }
 function lineLabel(L){ return (L.kind==='c'?'coloana':'rândul') + (L.allStar?' de stele (pierzi bonusul de −'+(L.cells.length>=4?15:10)+')':' cu stea ('+(L.sum>0?'−':'+')+Math.abs(L.sum)+')'); }
 
+/* Premiile rundei: 2–3 titluri amuzante, calculate din ce s-a întâmplat în rundă. */
+function roundAwards(S){
+  const P=S.players, L=P.map((p,i)=>({p,i,rx:p.rx||{}})).filter(x=>!x.p.out), out=[];
+  const top=(f,min)=>{ const mx=Math.max.apply(null,L.map(f)); if(!(mx>=min)) return null; const w=L.filter(x=>f(x)===mx); return w.length>2?null:w; };
+  const add=(w,e,t,d)=>{ if(w&&out.length<3) out.push({e,t,d,w}); };
+  add(top(x=>x.rx.steal||0,1),'🦹','Hoțul rundei','a furat puteri');
+  add(top(x=>x.rx.stars||0,1),'⭐','Vânătorul de stele','linie de stele');
+  add(top(x=>x.rx.atk||0,2),'⚔️','Atacatorul','cele mai multe atacuri');
+  add(top(x=>x.rx.hit||0,2),'🎯','Inamicul public','cel mai atacat');
+  add(top(x=>x.rx.blk||0,1),'🛡️','Zidul','a blocat atacuri');
+  add(top(x=>x.rx.lines||0,1),'🧹','Curățenie','linii eliminate');
+  add(top(x=>-x.p.rs,0),'✨','Runda perfectă','0 puncte sau mai puțin');
+  add(top(x=>x.p.rs,20),'😬','Ghinionistul','cel mai mare scor');
+  return out;
+}
+function awardsEl(S){ const a=roundAwards(S); if(!a.length) return null;
+  return h('div',{class:'awards'}, a.map(x=>h('div',{class:'aw'}, h('span',{class:'ae',text:x.e}), h('div',null, h('b',{text:x.t}), h('small',{text:x.w.map(y=>y.p.name).join(' și ')+' · '+x.d}))))); }
+function seriesEl(S){ const ser=S.series||{}, ids=Object.keys(ser); if(!ids.length||(S.games||0)<1) return null;
+  const P=S.players, rows=P.map((p,i)=>({p,i,w:ser[p.id]||0})).filter(r=>!r.p.out||r.w).sort((a,b)=>b.w-a.w);
+  return h('div',{class:'series'}, h('h3',{text:'🏆 Seria serii · '+S.games+(S.games===1?' partidă':' partide')}),
+    h('div',{class:'srow'}, rows.map(r=>h('div',{class:'sc1'+(r.w&&r.w===rows[0].w?' lead':'')}, avEl(avOf(r.p,r.i),'sm'), h('span',{text:r.p.name}), h('b',{text:String(r.w)}))))); }
+
 function podiumEl(rows){
   const top=rows.slice(0,3), order=[1,0,2].filter(k=>top[k]), fresh=Date.now()-(G.revealEnd||0)<1800;
-  return h('div',{class:'podium'+(fresh?' rise':'')}, order.map(k=>h('div',{class:'pd p'+(k+1)}, h('div',{class:'pi',text:k===0?'👑':(k===1?'🥈':'🥉')}), h('div',{class:'pn',text:top[k].p.name}), h('div',{class:'pt',text:top[k].p.total+' p'}), h('div',{class:'pb',text:String(k+1)}))));
+  return h('div',{class:'podium'+(fresh?' rise':'')}, order.map(k=>h('div',{class:'pd p'+(k+1)}, h('div',{class:'pi',text:k===0?'👑':(k===1?'🥈':'🥉')}), avEl(avOf(top[k].p,top[k].i)), h('div',{class:'pnm',text:top[k].p.name}), h('div',{class:'pt',text:top[k].p.total+' p'}), h('div',{class:'pb',text:String(k+1)}))));
 }
 function stamp(pi,txt,cls){ const b=boxOf(pi); if(!b) return; const c=ctr(b); const e=fxEl('fx-stamp '+cls,c.x,c.y); e.textContent=txt;
   e.animate([{transform:'translate(-50%,-50%) rotate(-14deg) scale(2.6)',opacity:0},{transform:'translate(-50%,-50%) rotate(-14deg) scale(.95)',opacity:1,offset:.25},{transform:'translate(-50%,-50%) rotate(-14deg) scale(1)',opacity:1,offset:.85},{transform:'translate(-50%,-50%) rotate(-14deg) scale(1)',opacity:0}],{duration:2600,easing:'ease-out',fill:'both'}).onfinish=()=>e.remove();
@@ -1958,6 +2061,37 @@ function endFx(S){
     if(G.S.phase==='over'){ confetti(); sfx('star'); }
   }, d);
 }
+
+function voteNow(S){ const V=S&&S.vote; if(!V||Date.now()>V.end+1500) return null; if(S.players[V.p]&&S.players[V.p].out) return null; return V; }
+function voteBox(S){
+  const V=voteNow(S); if(!V||G.local) return null; const mi=me(), P=S.players, t=P[V.p];
+  const voters=P.map((x,i)=>i).filter(i=>i!==V.p&&!P[i].out), need=V.need||Math.floor(voters.length/2)+1;
+  const voted=V.yes.indexOf(mi)>=0||V.no.indexOf(mi)>=0, left=Math.max(0,Math.ceil((V.end-Date.now())/1000));
+  clearTimeout(G.voteT); G.voteT=setTimeout(render, Math.min(5000,Math.max(500,V.end-Date.now()+1600)));
+  if(G.voteSeen!==V.id){ G.voteSeen=V.id; if(mi!==V.by){ sfx('myturn'); vib([60,40,60]); } }
+  const tally='Da '+V.yes.length+' · Nu '+V.no.length+' · trebuie '+need+' din '+voters.length+' · ~'+left+' s';
+  if(mi===V.p) return h('div',{class:'vote'}, h('b',{text:'🗳️ Ceilalți votează dacă să te scoată din joc.'}), h('small',{text:tally+'. Mută la timp ca să le arăți că ești aici!'}));
+  return h('div',{class:'vote'}, h('b',{text:'🗳️ '+(P[V.by]?P[V.by].name:'Cineva')+' propune să-l scoatem pe '+t.name+'.'}), h('small',{text:tally}),
+    (mi>=0&&!P[mi].out&&!voted) ? h('div',{class:'row'}, h('button',{class:'btn sm warn grow',onclick:()=>commit({a:'vote',id:V.id,y:true,t:Date.now()})},'Da, scoate-l'), h('button',{class:'btn sm grow',onclick:()=>commit({a:'vote',id:V.id,y:false,t:Date.now()})},'Nu, rămâne')) : h('small',{text:voted?'Ai votat. Așteptăm restul.':''}));
+}
+
+/* „Ce s-a întâmplat?”: reia animaţia ultimei schimbări de pe masă. */
+function replayLast(){
+  if(!G.replayFrom||!G.S||G.replaying) return; let prev; try{ prev=JSON.parse(G.replayFrom); }catch(e){ return; }
+  const cur=G.S, last=(cur.log||[])[(cur.log||[]).length-1];
+  G.replaying=true; ui.sheet=null; animPrev=null; G.S=prev; lastEv=prev.ev&&prev.ev.length?prev.ev[prev.ev.length-1].n:0; render();
+  toast('⟲ '+(last||'Ultima mutare'));
+  setTimeout(()=>{ if(G.S===prev) G.S=cur; G.replaying=false; render(); }, 650);
+}
+function replayBtn(){ if(!G.replayFrom||!G.S||G.S.phase==='over') return null;
+  return h('button',{type:'button',class:'replayfab','aria-label':'Ce s-a întâmplat? Reia ultima mutare',onclick:replayLast},'⟲'); }
+
+/* Spectatori: cei din cameră care nu sunt în partida curentă. */
+function specList(){ if(G.local||!G.S||!G.lobby) return []; const ids=G.S.players.map(p=>p.id); return G.lobby.filter(p=>ids.indexOf(p.id)<0); }
+function specBar(S){ const sp=specList(), mi=me(); if(!sp.length&&mi>=0) return null;
+  if(mi<0) return h('div',{class:'spec'}, h('b',{text:'👀 Ești spectator.'}), h('small',{text:'Urmărești partida și poți trimite reacții și mesaje. La partida următoare gazda te poate lua în joc.'}));
+  return h('div',{class:'spec'}, h('small',{text:'👀 Privesc: '+sp.map(p=>p.name).join(', ')})); }
+function newGameAll(){ const old=G.S, L=G.lobby.slice(0,8); if(L.length<2) return; const S=E.newGame(L.map(p=>({id:p.id,name:p.name,av:p.av||undefined})), G.room.opts); S.series=old.series; S.games=old.games; pushState(S); }
 
 function renderGame(){
   checkAway(G.S);
@@ -2027,9 +2161,12 @@ function renderGame(){
     ban=h('div',{class:'box'},
       h('h2',null, (w?('A câștigat '+w.name+'!'):('Runda '+S.round+' s-a încheiat'))),
       (w&&!revealing)?podiumEl(rows):null,
+      (!revealing)?awardsEl(S):null,
+      (w&&!revealing)?seriesEl(S):null,
       h('table',{class:'sc'}, h('thead',null,h('tr',null,h('th',{text:'Jucător'}),h('th',{text:'Runda'}),h('th',{text:'Total'}))),
         h('tbody',null, rows.map(r=>h('tr',{class:(w&&r.i===S.winner&&!revealing?'win':null)}, h('td',{text:r.p.name+(r.i===S.ender?' (a închis)':'')}), h('td',{class:r.p.dbl?'dbl':null,'data-cu':r.p.rs,'data-suf':r.p.dbl?' ×2':'',text:revealing?'…':(r.p.rs>0?'+':'')+r.p.rs+(r.p.dbl?' ×2':'')}), h('td',{text:revealing?'…':String(r.p.total)}))))),
       h('div',{class:'note',text:'Fiecare putere nefolosită a costat 10 puncte. Cine închide runda fără cel mai mic scor își dublează punctele.'}),
+      (w&&!G.local&&specList().length&&(isHost()||STANDALONE)&&me()>=0) ? h('button',{class:'btn',disabled:G.busy,onclick:newGameAll}, '👀 Joc nou cu toți din cameră ('+Math.min(8,G.lobby.length)+')') : null,
       (isHost()||STANDALONE) ? h('button',{class:'btn pri',disabled:G.busy,onclick:()=>commit({a:w?'newGame':'nextRound'})}, w?'🔁 Revanșă cu aceiași jucători':'Runda următoare') : h('div',{class:'note',text:'Gazda pornește '+(w?'revanșa.':'runda următoare.')}),
       w&&G.local ? h('button',{class:'btn',onclick:leave},'Joc nou, cu alte setări') : null,
       w ? h('button',{class:'btn sm',onclick:()=>{ui.sheet={kind:'stats'};render();}},'📊 Statisticile mele') : null);
@@ -2050,7 +2187,7 @@ function renderGame(){
       mine&&S.phase==='peek' ? h('button',{class:'btn sm pri',onclick:()=>commit({a:'peekDone'})},'Gata') : null,
       mine&&S.phase==='star'&&!t ? h('button',{class:'btn sm pri',onclick:()=>{ui.starHide=false;render();}},'Alege puterea') : null);
     if(G.tut){ const cb=coachBox(S); if(cb) ban=h('div',{class:'stack'}, ban, cb); }
-    if(afkP.length&&S.players.filter(p=>!p.out).length>2) ban=h('div',{class:'stack'}, ban, h('div',{class:'afk'}, h('span',{text:afkP.map(i=>S.players[i].name).join(', ')+(afkP.length>1?' au':' a')+' ratat 3 ture la rând.'}), h('button',{class:'btn sm warn',onclick:()=>{ui.sheet={kind:'kick'};render();}},'Scoate')));
+    if(afkP.length&&S.players.filter(p=>!p.out).length>2) ban=h('div',{class:'stack'}, ban, h('div',{class:'afk'}, h('span',{text:afkP.map(i=>S.players[i].name).join(', ')+(afkP.length>1?' au':' a')+' ratat 3 ture la rând.'}), h('button',{class:'btn sm warn',onclick:()=>{ui.sheet={kind:'kick'};render();}},G.local?'Scoate':'Votează')));
   }
 
   // adversari: până la 2 se văd toţi; de la 3 în sus, o listă compactă cu toţi + grila mare a celui urmărit
@@ -2061,7 +2198,7 @@ function renderGame(){
     const turn=pi===S.cur&&!ended;
     const rh=(S.ender==null&&!ended)?nowScore(o).h:9;
     return h('div',{class:'opp'+(turn?' turn':'')+(spot?' spot':'')+(rh===1?' hot':'')+(aimed[pi]?' aimed':''),'data-pi':pi},
-      h('div',{class:'hd'+((!G.local&&!t)?' tapr':''),onclick:(!G.local&&!t)?(e=>{ e.stopPropagation(); reactOpenFor(pi); }):null}, h('span',null, spot&&turn?h('i',{class:'live',text:'● la rând'}):null, h('span',{text:o.name})), h('span',{class:'sc',text:revealing?'…':o.total+' p'})),
+      h('div',{class:'hd'+((!G.local&&!t)?' tapr':''),onclick:(!G.local&&!t)?(e=>{ e.stopPropagation(); reactOpenFor(pi); }):null}, h('span',null, spot&&turn?h('i',{class:'live',text:'● la rând'}):null, avEl(avOf(o,pi),'sm'), h('span',{text:o.name})), h('span',{class:'sc',text:revealing?'…':o.total+' p'})),
       h('div',{class:'now'+(nowScore(o).s<0?' neg':'')},h('span',{text:nowText(o)}), o.bonus?h('b',{text:'★ −'+o.bonus}):null),
       radar(S,o),
       gridOf(pi), h('div',{class:'acts'}, actsOf(pi)));
@@ -2116,12 +2253,14 @@ function renderGame(){
   myLines.forEach(L=>btns.push(h('button',{class:'btn sm'+(L.allStar?'':' pri'),onclick:()=>commit({a:'removeLine',kind:L.kind,n:L.n})},'Elimină '+lineLabel(L))));
   if (mine&&S.phase==='post') btns.push(h('button',{class:'btn sm',onclick:()=>commit({a:'endTurn'})},'Încheie tura'));
   const meBox=h('div',{class:'me'+(aimed[view]?' aimed':''),'data-pi':view},
-    h('div',{class:'hd'}, h('span',{text:(mi>=0&&!PASS())?'Grila ta':'Grila lui '+vp.name}), h('span',{class:'sc',text:vp.total+' puncte · '+nowText(vp)+(vp.bonus?' · ★ −'+vp.bonus:'')})),
+    h('div',{class:'hd'}, h('span',null,avEl(avOf(vp,view),'sm'),h('span',{text:(mi>=0&&!PASS())?' Grila ta':' Grila lui '+vp.name})), h('span',{class:'sc',text:vp.total+' puncte · '+nowText(vp)+(vp.bonus?' · ★ −'+vp.bonus:'')})),
     gridOf(view),
     btns.length?h('div',{class:'actions'},btns):null,
-    h('div',{class:'hand'}, actsOf(view)));
+    h('div',{class:'hand'+(mi<0||PASS()?' other':'')}, actsOf(view)));
 
-  mount(topBar(), ban, opps, table, held, meBox,
+  const vb=voteBox(S); if(vb) ban=h('div',{class:'stack'}, vb, ban);
+  const sb=specBar(S); if(sb) ban=h('div',{class:'stack'}, ban, sb);
+  mount(topBar(), ban, opps, table, held, meBox, replayBtn(),
     G.stale?h('div',{class:'note bad',text:'Nu pot ajunge la server acum. Ce vezi poate fi vechi.'}):null,
     h('div',{class:'log'}, S.log.slice(-2).map(s=>h('div',{text:s}))),
     starSheet(S,mine&&!t),
@@ -2222,6 +2361,8 @@ function sheetEl(){
       navigator.vibrate?tg(set.vib,'Vibrații',()=>{ set.vib=!set.vib; setSave(); if(set.vib) vib(60); render(); }):null,
       h('button',{class:'btn',onclick:()=>{ unmute(); sndInit(); setTimeout(()=>{ const on=snd.sfxOn; snd.sfxOn=true; sfx('end'); snd.sfxOn=on; toast(snd.ctx&&snd.ctx.state==='running'?'Ar trebui să auzi patru note. Dacă nu, ridică volumul telefonului.':'Telefonul nu a pornit sunetul. Mai apasă o dată.'); },150); }},'🔊 Testează sunetul'),
       set.cb?h('p',{class:'note',text:'Simboluri: ▼ minus · ● zero · ▲ 1–4 · ■ 5–8 · ✖ 9–12'}):null);
+  } else if (s.kind==='avatar'){
+    body=body.concat(avSheet());
   } else if (s.kind==='friends'){
     body=body.concat(friendsSheet());
   } else if (s.kind==='frdel'){
@@ -2238,6 +2379,7 @@ function sheetEl(){
         row('Linii de stele',st.starLines), row('Runde închise de tine',st.closed), row('… din care dublate',st.doubled))),
       s.sure?h('div',{class:'row'},h('button',{class:'btn warn grow',onclick:()=>{ store('cometa-stats',null); store('cometa-stats-last',[]); s.sure=false; render(); }},'Da, șterge tot'),h('button',{class:'btn',onclick:()=>{s.sure=false;render();}},'Nu'))
         :h('button',{class:'btn sm',onclick:()=>{s.sure=true;render();}},'Șterge statisticile'));
+    body=body.concat(achEl());
   } else if (s.kind==='away'){
     const S2=G.S, k=Math.min((S2.logN||0)-s.from,S2.log.length), mn=me()>=0?S2.players[me()].name:'';
     body.push(h('h3',{text:'👋 Cât ai lipsit'}), h('p',{class:'note',text:k+' mutări noi. Cele care te privesc sunt evidențiate.'}),
@@ -2252,12 +2394,12 @@ function sheetEl(){
     body.push(h('h3',{text:'Meniu'}),
       h('button',{class:'btn',onclick:()=>{ui.sheet={kind:'rules'};render();}},'Cum se joacă'),
       h('button',{class:'btn',onclick:()=>{ui.sheet={kind:'settings'};render();}},'⚙️ Setări (sunet, confirmări, daltoniști)'),
-      h('button',{class:'btn',onclick:()=>{ui.sheet={kind:'stats'};render();}},'📊 Statisticile mele'),
+      h('button',{class:'btn',onclick:()=>{ui.sheet={kind:'stats'};render();}},'📊 Statistici și realizări'),
       STANDALONE?h('button',{class:'btn',onclick:()=>{ui.sheet={kind:'friends'};render();}},'👥 Prieteni'+(frBadge()?' ('+frBadge()+' noutăți)':'')):null,
       S&&!G.local?h('button',{class:'btn',onclick:()=>{ui.sheet={kind:'away',from:Math.max(0,(S.logN||0)-12)};render();}},'🕘 Ultimele mutări'):null,
       S?h('button',{class:'btn',onclick:()=>{ui.sheet={kind:'scores'};render();}},'Scoruri'):null,
       S&&!G.local&&(isHost()||STANDALONE)&&S.phase!=='roundEnd'&&S.phase!=='over'?h('button',{class:'btn',onclick:()=>commit({a:'skip'})},'Sari peste tura lui '+S.players[S.cur].name):null,
-      S&&S.phase!=='over'&&S.players.filter(p=>!p.out).length>2?h('button',{class:'btn',onclick:()=>{ui.sheet={kind:'kick'};render();}},'Scoate un jucător din joc'):null,
+      S&&S.phase!=='over'&&S.players.filter(p=>!p.out).length>2?h('button',{class:'btn',onclick:()=>{ui.sheet={kind:'kick'};render();}},G.local?'Scoate un jucător din joc':'🗳️ Votează scoaterea unui jucător'):null,
       h('button',{class:'btn warn',onclick:leave},G.local?'Închide jocul':'Ieși din cameră'));
   } else if (s.kind==='chat'){
     const tabs=G.local?[['log','Istoric mutări']]:[['chat','Chat'],['log','Istoric mutări']];
@@ -2268,9 +2410,17 @@ function sheetEl(){
     if(chat.tab==='chat') body.push(h('form',{class:'chatform',onsubmit:e=>{ e.preventDefault(); const i=document.getElementById('chat-in'); chatSend(i.value); i.value=''; chat.draft=''; i.focus(); }},
       h('input',{type:'text',id:'chat-in',maxlength:200,placeholder:'Scrie un mesaj…',value:chat.draft,autocomplete:'off',oninput:e=>{chat.draft=e.target.value;},onblur:()=>{ const go=()=>{ if(document.activeElement&&document.activeElement.id==='chat-in') return; if(Date.now()-chatTouch<700){ setTimeout(go,300); return; } if(G.pendingRender){ G.pendingRender=false; render(); } }; setTimeout(go,400); }}),
       h('button',{class:'btn pri',type:'submit'},'Trimite')));
+  } else if (s.kind==='kick'&&!G.local){
+    const V=voteNow(S);
+    body.push(h('h3',{text:'🗳️ Vot pentru scoaterea unui jucător'}), h('p',{class:'note',text:'Alege pe cine vrei să scoateți. Ceilalți jucători primesc imediat votul și au 60 de secunde să răspundă. Trebuie să fie de acord majoritatea (fără cel votat). Cărțile și puterile lui merg în teancuri, iar jocul continuă fără el.'}));
+    if(V) body.push(h('p',{class:'note bad',text:'Acum se votează deja pentru '+S.players[V.p].name+'. Așteaptă să se termine.'}));
+    else S.players.forEach((p,i)=>{ if(p.out||i===me()) return;
+      body.push(s.sure===i
+        ? h('div',{class:'row'}, h('button',{class:'btn warn grow',onclick:()=>commit({a:'voteStart',p:i,t:Date.now()})},'Da, pornește votul pentru '+p.name), h('button',{class:'btn',onclick:()=>{s.sure=null;render();}},'Nu'))
+        : h('button',{class:'btn',onclick:()=>{s.sure=i;render();}},p.name+(i===S.cur?' (e la rând)':'')+((p.afk||0)>=3?' · a ratat '+p.afk+' ture':''))); });
   } else if (s.kind==='kick'){
     body.push(h('h3',{text:'Scoate un jucător'}), h('p',{class:'note',text:'Pentru cine a plecat din joc. Cărțile și puterile lui merg în teancuri, iar jocul continuă fără el. Nu se poate anula.'}));
-    S.players.forEach((p,i)=>{ if(p.out||(!G.local&&i===me())) return;
+    S.players.forEach((p,i)=>{ if(p.out) return;
       body.push(s.sure===i
         ? h('div',{class:'row'}, h('button',{class:'btn warn grow',onclick:()=>commit({a:'kick',p:i,by:myName()})},'Da, scoate-l pe '+p.name), h('button',{class:'btn',onclick:()=>{s.sure=null;render();}},'Nu'))
         : h('button',{class:'btn',onclick:()=>{s.sure=i;render();}},p.name+(i===S.cur?' (e la rând)':''))); });
@@ -2308,6 +2458,36 @@ let instEv=null;
 window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); instEv=e; if(G.mode==='home') render(); });
 function isApp(){ try{ return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true; }catch(e){ return false; } }
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+/* Realizări (insigne), păstrate pe acest telefon. */
+const ACH=[
+ ['first_win','🥇','Prima victorie','Câștigă o partidă.'],
+ ['games10','🎲','Jucător de cursă lungă','Termină 10 partide.'],
+ ['wins10','👑','Campion','Câștigă 10 partide.'],
+ ['star_line','⭐','Linie de stele','Fă o linie numai din stele.'],
+ ['perfect','✨','Rundă perfectă','Termină o rundă cu 0 puncte sau mai puțin.'],
+ ['neg10','❄️','Sub zero','Termină o rundă cu −10 puncte sau mai puțin.'],
+ ['clean_close','🚪','Închidere curată','Închide runda având cel mai mic scor.'],
+ ['doubled','😅','Dublat!','Închide runda fără cel mai mic scor (se întâmplă și la case mai mari).'],
+ ['thief','🦹','Mână ușoară','Fură o putere de la un adversar.'],
+ ['wall','🛡️','Zid de apărare','Blochează un atac cu Scutul.'],
+ ['untouched','🕊️','Neatins','Câștigă o partidă fără să fii atacat deloc.'],
+ ['beat_hard','😈','Mai deștept decât robotul','Câștigă contra calculatorului pe Greu.'],
+ ['big_table','🎉','Masa mare','Câștigă online o partidă cu cel puțin 4 jucători.'],
+];
+function achUnlock(ids){ const have=store('cometa-ach')||{}; const fresh=ids.filter(id=>!have[id]&&ACH.some(a=>a[0]===id)); if(!fresh.length) return;
+  fresh.forEach(id=>have[id]=Date.now()); store('cometa-ach',have);
+  fresh.forEach((id,k)=>setTimeout(()=>{ const a=ACH.find(x=>x[0]===id); toast('🏅 Realizare nouă: '+a[1]+' '+a[2]); sfx('star'); },3500+k*2600)); }
+function achCheck(S,mi,st){ const p=S.players[mi], rx=p.rx||{}, ids=[], over=S.phase==='over', won=over&&S.winner===mi;
+  if(st.wins>=1) ids.push('first_win'); if(st.games>=10) ids.push('games10'); if(st.wins>=10) ids.push('wins10');
+  if(rx.stars>0) ids.push('star_line'); if(typeof p.rs==='number'&&p.rs<=0) ids.push('perfect'); if(typeof p.rs==='number'&&p.rs<=-10) ids.push('neg10');
+  if(S.ender===mi&&!p.dbl) ids.push('clean_close'); if(S.ender===mi&&p.dbl) ids.push('doubled');
+  if(rx.steal>0) ids.push('thief'); if(rx.blk>0) ids.push('wall');
+  if(won&&!(p.hg>0)) ids.push('untouched'); if(won&&G.bots&&!G.tut&&S.opts.bot==='hard') ids.push('beat_hard');
+  if(won&&!G.local&&S.players.length>=4) ids.push('big_table');
+  achUnlock(ids); }
+function achEl(){ const have=store('cometa-ach')||{}, n=ACH.filter(a=>have[a[0]]).length;
+  return [h('h3',{text:'🏅 Realizări ('+n+'/'+ACH.length+')'}), h('div',{class:'achs'}, ACH.map(a=>h('div',{class:'ach'+(have[a[0]]?' on':'')}, h('span',{class:'ai',text:have[a[0]]?a[1]:'🔒'}), h('div',null, h('b',{text:a[2]}), h('small',{text:a[3]})))))]; }
+
 function recordStats(S,mi){
   if(mi<0||PASS()) return; const p=S.players[mi]; if(!p||p.out) return;
   const key=(G.code||'L')+':'+((G.room&&G.room.rid)||'')+':'+S.players.map(x=>x.id).join(',')+':'+S.round+':'+S.phase;
@@ -2317,6 +2497,7 @@ function recordStats(S,mi){
   st.starLines+=p.starLines||0; if(S.ender===mi){ st.closed++; if(p.dbl) st.doubled++; }
   if(S.phase==='over'){ st.games++; if(S.winner===mi) st.wins++; }
   store('cometa-stats',st);
+  try{ achCheck(S,mi,st); }catch(e){}
 }
 function checkAway(S){
   if(!S||G.local||!away.check||document.hidden) return;
@@ -2345,7 +2526,7 @@ function start(saved){
   const st=store('cometa'); if(st&&st.name) home.name=st.name;
   if (saved.home) Object.assign(home,saved.home);
   const hc=(location.hash||'').replace('#','').toUpperCase(); if(/^[A-Z]{4}$/.test(hc)){ home.code=hc; home.invited=true; }
-  if (saved.local&&saved.S){ G.local=true; G.bots=!!saved.bots; G.mode='room'; G.S=saved.S; G.room={host:null,status:'playing',opts:saved.S.opts}; }
+  if (saved.local&&saved.S){ G.local=true; G.bots=!!saved.bots; G.mode='room'; G.S=saved.S; if(G.S.opts) G.S.opts.local=true; G.room={host:null,status:'playing',opts:saved.S.opts}; }
   render();
   if (STANDALONE){
     let lastChk=0;
